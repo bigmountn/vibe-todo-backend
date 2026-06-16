@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const cors = require('cors');
 const mongoose = require('mongoose');
 const todoRouter = require('./routers/todos');
 
@@ -9,6 +10,9 @@ const PORT = process.env.PORT || 6867;
 const MONGO_URI =
   process.env.MONGO_URI || 'mongodb://localhost:27017/todo-backend';
 
+app.use(cors({
+  origin: '*'
+}));
 app.use(express.json());
 app.use('/todos', todoRouter);
 
